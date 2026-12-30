@@ -6,13 +6,14 @@ Pflegt nur die Rolle `plan`. Stand: 2026-12-30
 - nichts
 
 ## Wartet auf Frank
+- [Nacharbeit am Handelsbuch](plaene/2026-12-30_handelsbuch-nacharbeit.md): Entwurf, **Freigabe offen**. Klein, am besten vor Plan 2.
 - [Plan 2: Steuerauswertung und PDF-Report](plaene/2026-12-30_steuerauswertung-pdf.md): Entwurf, **Freigabe offen**. Plan 1 ist fertig. Vorher bestätigt Frank vier Annahmen: USDT voll mitrechnen, deutsche Zeit, Startguthaben als Kauf, Rundung erst in der Ausgabe.
 - **Startguthaben der Simulation:** Frage noch nicht beantwortet, Empfehlung 10.000 USDT. Nötig erst vor dem ersten Simulationslauf.
 
 ## Als Nächstes
 Reihenfolge ist ein Vorschlag. Jede Idee braucht erst einen Plan und Franks Freigabe.
 1. [Handelsbuch und Steuerreport](ideen/001_handelsbuch-steuerreport.md) – Plan 1 ist erledigt, Plan 2 wartet auf Freigabe. Danach fehlt noch ein kleiner Plan für den Abruf des Euro-Kurses, vorher die Coinbase-Bedingungen ganz lesen
-2. [Nacharbeit am Handelsbuch](ideen/006_nacharbeit-handelsbuch.md), klein, am besten vor Plan 2
+2. [Nacharbeit am Handelsbuch](ideen/006_nacharbeit-handelsbuch.md) – Plan liegt vor, siehe oben
 3. [MEXC-Anbindung und Coin-Auswahl](ideen/002_mexc-coin-auswahl.md)
 4. [CoinMarketCap als Datenquelle](ideen/003_coinmarketcap.md)
 5. [Python-Update auf lxdms](ideen/005_python-update-lxdms.md), vor dem ersten Deploy
