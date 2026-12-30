@@ -1,0 +1,85 @@
+{
+  "agent": "start",
+  "worktree": {
+    "baseRef": "head"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git show *)",
+      "Bash(git rev-parse *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git merge *)",
+      "Bash(git worktree add *)",
+      "Bash(git worktree list *)",
+      "Bash(git push origin main)",
+      "Read(//c/Tools/tradingSkills/reports/**)",
+      "Read(//c/Tools/tradingSkills/vorschlaege/**)",
+      "Read(//c/Tools/tradingSkills/docs/**)",
+      "Read(//c/Tools/mytrade/trading/mexc_api.py)",
+      "Read(//c/Tools/mytrade/deploy.sh)",
+      "Read(//c/Tools/mytrade/deploy/**)",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "PowerShell(ssh *)",
+      "PowerShell(scp *)"
+    ],
+    "deny": [
+      "Edit(//c/Tools/mytrade/**)",
+      "Edit(//c/Tools/tradingSkills/**)",
+      "Read(//c/Tools/mytrade/user_settings.json)",
+      "Read(//c/Tools/mytrade/data/**)",
+      "Read(//c/Tools/tradingSkills/data/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/credentials*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.enc)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Skill(deploy:deploy)",
+      "Skill(mytrade-results)",
+      "Skill(mytrade-messphase-auswertung:mytrade-messphase-auswertung)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\Frank\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\Frank\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
