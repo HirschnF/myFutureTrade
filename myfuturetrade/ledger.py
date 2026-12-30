@@ -14,6 +14,8 @@ from decimal import (
 from pathlib import Path
 
 QUOTE = "USDT"
+# Longest euro rate, digits before and after the point together.
+MAX_RATE_DIGITS = 50
 START, BUY, SELL = "start", "buy", "sell"
 DEFAULT_PATH = Path(__file__).resolve().parents[1] / "data" / "handelsbuch.sqlite3"
 
@@ -191,6 +193,7 @@ class Ledger:
             _positive(price, "Preis")
             _check_fee(kind, pair, fee, fee_currency)
         _positive(eur_rate, "Euro-Kurs")
+        _check_rate_length(eur_rate)
         if not isinstance(eur_source, str) or not eur_source.strip():
             raise LedgerError("Quelle des Euro-Kurses fehlt")
         eur_time = _utc(eur_time, "Kurszeit")
@@ -222,6 +225,14 @@ def _check_fee(kind, pair, fee, fee_currency):
         raise LedgerError(f"Gebühr nur in {' oder '.join(allowed)}, nicht in {fee_currency!r}")
 
 
+def _check_rate_length(rate):
+    # Count the digits of the written-out number without building the string,
+    # which would be huge for an exponent like 1E+999999.
+    _, digits, exponent = rate.as_tuple()
+    if max(len(digits) + exponent, 1) + max(-exponent, 0) > MAX_RATE_DIGITS:
+        raise LedgerError(f"Euro-Kurs hat mehr als {MAX_RATE_DIGITS} Stellen")
+
+
 def _check_sequence(earlier, booking):
     if booking.kind == START and earlier:
         raise LedgerError("Startguthaben ist nur als erste Buchung erlaubt")
@@ -242,6 +253,10 @@ def _check_amounts(earlier, booking):
                 raise LedgerError(
                     f"Bestand reicht nicht: {amount} {currency} nötig, {available} vorhanden")
         balances([*earlier, booking])
+        # The tax report needs the euro value of the USDT side, so it must be exact too.
+        usdt = booking.outflow if booking.kind == BUY else booking.inflow
+        with exact():
+            usdt[1] * booking.eur_rate
     except (Inexact, Overflow) as error:
         raise LedgerError("Beträge haben zu viele Stellen für eine exakte Rechnung") from error
 

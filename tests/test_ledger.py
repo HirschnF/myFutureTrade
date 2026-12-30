@@ -67,6 +67,16 @@ def test_calculation_is_exact_beyond_default_precision(empty):
     assert empty.balances()["USDT"] == D("998.9999999999999999999799999999999999999999")
 
 
+def test_balance_that_cannot_be_exact_is_rejected(empty):
+    """1E+990 - 1E-20 needs more than 1000 digits, so no balance could be read."""
+    empty.start(time=T0, quantity=D("1E+990"), **RATE)
+    before = empty.bookings()
+    with pytest.raises(LedgerError, match="exakte Rechnung"):
+        empty.buy(**trade(quantity=D("1E-20"), price=D("1"), fee=D("0")))
+    assert empty.bookings() == before
+    assert empty.balances() == {"USDT": D("1E+990")}
+
+
 def test_times_are_stored_in_utc(empty):
     local = T0.astimezone(timezone(timedelta(hours=2)))
     empty.start(time=local, quantity=D("1"), **{**RATE, "eur_time": local})
@@ -264,3 +274,61 @@ def test_write_lock_is_held_while_checking(book, monkeypatch):
     monkeypatch.setattr(module, "_check_amounts", check)
     book.buy(**trade())
     assert blocked == ["database is locked"]
+
+
+def rate_case(ledger, kind, rate, amount=D("1")):
+    """Return a callable booking `kind` with this rate; `amount` sizes the USDT flow."""
+    values = {**RATE, "eur_rate": rate}
+    if kind == "start":
+        return lambda: ledger.start(time=T0, quantity=amount, **values)
+    ledger.start(time=T0, quantity=D("1000"), **RATE)
+    if kind == "buy":
+        return lambda: ledger.buy(**trade(quantity=amount, price=D("1"), fee=D("0"),
+                                          eur_rate=rate))
+    ledger.buy(**trade(quantity=D("2"), price=D("1"), fee=D("0")))
+    return lambda: ledger.sell(**trade(price=amount, fee=D("0"), eur_rate=rate))
+
+
+KINDS = ["start", "buy", "sell"]
+
+
+@pytest.mark.parametrize("kind", KINDS)
+@pytest.mark.parametrize("rate", [
+    D("0." + "8" * 49), D("8" * 25 + "." + "8" * 25), D("1E+49"), D("1E-49"),
+], ids=["fraction", "both sides", "large", "small"])
+def test_rate_with_50_digits_is_booked(empty, kind, rate):
+    booking = rate_case(empty, kind, rate)()
+    assert empty.bookings()[-1] == booking
+    assert booking.eur_rate == rate
+
+
+@pytest.mark.parametrize("kind", KINDS)
+@pytest.mark.parametrize("rate", [
+    D("0." + "8" * 50), D("8" * 25 + "." + "8" * 26), D("1E+50"), D("1E-50"),
+    D("0." + "8" * 4999), D("1E+999999"),
+], ids=["51 fraction", "51 both sides", "51 large", "51 small", "5000", "huge exponent"])
+def test_rate_with_more_than_50_digits_is_rejected(empty, kind, rate):
+    book_it = rate_case(empty, kind, rate)
+    before = empty.bookings()
+    with pytest.raises(LedgerError, match="Euro-Kurs hat mehr als 50 Stellen"):
+        book_it()
+    assert empty.bookings() == before
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_inexact_euro_value_is_rejected(empty, kind):
+    """971 digits of USDT times 40 digits of rate exceed the 1000 digits of exact()."""
+    amount = D("1." + "0" * 969 + "1")
+    book_it = rate_case(empty, kind, D("0." + "7" * 39), amount)
+    before = empty.bookings()
+    with pytest.raises(LedgerError, match="exakte Rechnung"):
+        book_it()
+    assert empty.bookings() == before
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_long_amount_with_short_rate_is_booked(empty, kind):
+    """Control for the test above: the amount alone is not the problem."""
+    amount = D("1." + "0" * 969 + "1")
+    booking = rate_case(empty, kind, D("2"), amount)()
+    assert empty.bookings()[-1] == booking
