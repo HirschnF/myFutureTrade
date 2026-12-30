@@ -1,0 +1,1 @@
+"""myFutureTrade: simulated spot trading."""
