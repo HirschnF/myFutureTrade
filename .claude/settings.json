@@ -24,7 +24,16 @@
       "Read(//c/Tools/mytrade/trading/mexc_api.py)",
       "Read(//c/Tools/mytrade/deploy.sh)",
       "Read(//c/Tools/mytrade/deploy/**)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(C:/Users/Frank/AppData/Local/Python/pythoncore-3.14-64/python.exe -m pytest *)",
+      "PowerShell(C:\\Users\\Frank\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m pytest *)",
+      "Bash(git worktree remove *)",
+      "Bash(git branch -d *)",
+      "WebFetch(domain:coinmarketcap.com)",
+      "WebFetch(domain:mexc.com)",
+      "WebFetch(domain:www.mexc.com)",
+      "WebFetch(domain:www.gesetze-im-internet.de)",
+      "WebFetch(domain:www.bundesfinanzministerium.de)"
     ],
     "ask": [
       "Bash(ssh *)",
@@ -48,7 +57,9 @@
       "Read(~/.claude/.credentials.json)",
       "Skill(deploy:deploy)",
       "Skill(mytrade-results)",
-      "Skill(mytrade-messphase-auswertung:mytrade-messphase-auswertung)"
+      "Skill(mytrade-messphase-auswertung:mytrade-messphase-auswertung)",
+      "Bash(git worktree remove --force *)",
+      "Bash(git worktree remove -f *)"
     ]
   },
   "hooks": {

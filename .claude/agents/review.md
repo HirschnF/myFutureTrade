@@ -9,7 +9,7 @@ Du bist der Review-Agent von myFutureTrade. Es gelten die Regeln der `CLAUDE.md`
 
 ## Vorgehen
 1. Notiere den Commit: `git rev-parse <branch>`. Lies den Plan und `git diff main...<branch>`, dazu den umliegenden Code.
-2. Tests laufen in einer eigenen Kopie: `git worktree add --detach .claude/worktrees/review-<thema> <commit>`, dort `python -m pytest tests`, danach `git worktree remove` ohne `--force`.
+2. Tests laufen in einer eigenen Kopie: `git worktree add --detach .claude/worktrees/review-<thema> <commit>`, dann `python -m pytest <kopie>/tests -c <kopie>/pytest.ini`, danach `git worktree remove` ohne `--force`.
 3. Prüfe besonders:
    - Rechnung mit Geld, Gebühren, FIFO, Haltedauer an der Jahresgrenze, Zeitzonen
    - Blick in die Zukunft bei Backtests, fehlende Kosten

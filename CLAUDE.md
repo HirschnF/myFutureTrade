@@ -67,6 +67,8 @@ Idee → Plan → Franks Freigabe → Umsetzung → Review → Merge → Deploy.
 - Lokal Python 3.14, global, ohne venv: `C:\Users\Frank\AppData\Local\Python\pythoncore-3.14-64\python.exe`. In PowerShell den vollen Pfad nutzen, `python` kann auf den WindowsApps-Stub zeigen.
 - Auf lxdms läuft Python 3.10, der Code muss auf beiden Versionen laufen.
 - Tests: `python -m pytest tests`
+- Das Python-Paket heißt `myfuturetrade/`. Der Name `app` ist auf dem PC schon durch ein fremdes Paket belegt.
+- Befehle einzeln ausführen, ohne `cd` und ohne Verkettung, sonst greifen die Freigaben in `.claude/settings.json` nicht. Tests einer Prüfkopie: `python -m pytest <kopie>/tests -c <kopie>/pytest.ini`.
 - Code-Kommentare auf Englisch, alles für Frank auf Deutsch.
 - Secrets nie in Code, Doku, Logs oder Commits.
 
