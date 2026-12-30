@@ -6,7 +6,6 @@ Pflegt nur die Rolle `plan`. Stand: 2026-12-30
 - nichts
 
 ## Wartet auf Frank
-- **Modelle in die Rollendateien eintragen:** Die Zeilen stehen im Hauptordner in den Dateien, sind aber noch nicht committet, siehe [Entscheidungen](entscheidungen.md).
 - [Plan 2: Steuerauswertung und PDF-Report](plaene/2026-12-30_steuerauswertung-pdf.md): Entwurf, **Freigabe offen**. Plan 1 ist fertig. Vorher bestätigt Frank vier Annahmen: USDT voll mitrechnen, deutsche Zeit, Startguthaben als Kauf, Rundung erst in der Ausgabe.
 - **Startguthaben der Simulation:** Frage noch nicht beantwortet, Empfehlung 10.000 USDT. Nötig erst vor dem ersten Simulationslauf.
 

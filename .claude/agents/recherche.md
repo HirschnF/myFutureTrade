@@ -1,5 +1,6 @@
 ---
 name: recherche
+model: claude-sonnet-5-6
 description: Sammelt Informationen aus dem Web für myFutureTrade (Marktdaten, CoinMarketCap, Steuerregeln, Bibliotheken) mit Quelle und Zeitstempel.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 permissionMode: acceptEdits

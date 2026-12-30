@@ -1,5 +1,6 @@
 ---
 name: frontend
+model: claude-sonnet-5-6
 description: Gestaltet Oberfläche und Bedienung von myFutureTrade und betreut den Server lxdms (Einrichtung, Deploy, Logs).
 disallowedTools: Agent
 permissionMode: acceptEdits

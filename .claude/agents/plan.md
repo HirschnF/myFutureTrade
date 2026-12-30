@@ -1,5 +1,6 @@
 ---
 name: plan
+model: claude-opus-5-6
 description: Verwaltet Git (Branches, Merge, Push), Backlog, Pläne und Status von myFutureTrade und holt Ideen aus tradingSkills. Schreibt keinen Code.
 disallowedTools: Agent
 permissionMode: acceptEdits

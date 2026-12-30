@@ -1,5 +1,6 @@
 ---
 name: review
+model: claude-sonnet-5-6
 description: Prüft bei Bedarf einen Branch von myFutureTrade auf Fehler, Sicherheit und Plantreue und schreibt einen Bericht. Ändert keinen Code.
 disallowedTools: Agent, Edit, NotebookEdit
 permissionMode: acceptEdits

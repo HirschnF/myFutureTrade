@@ -1,5 +1,6 @@
 ---
 name: umsetzung
+model: claude-sonnet-5-6
 description: Setzt einen freigegebenen Plan von myFutureTrade auf eigenem Branch um, mit Tests. Merged und deployt nicht.
 disallowedTools: Agent
 permissionMode: acceptEdits

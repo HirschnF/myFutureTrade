@@ -23,3 +23,6 @@ Nur ergänzen, nie löschen.
 ## 2026-12-30 – Modelle der Rollen (Frank)
 - **`umsetzung`, `review`, `recherche` und `frontend` laufen mit Sonnet 5.6, `plan` mit Opus 5.6.** Grund: günstiger. Wortlaut: „nutze für die Subagents günstigere Modelle, Sonnet 5.6. Nur für den Plan Agenten Opus 5.6“.
 - Die Modelle sollen dauerhaft in die Rollendateien („Ja, eintragen“). **Noch nicht eingetragen:** `plan` darf `.claude/` nicht ändern.
+
+## 2026-12-30 – Modelle der Rollen eingetragen (Frank)
+- **Die Modelle stehen jetzt in den Rollendateien.** Frank hat die Zeilen selbst eingetragen: `claude-sonnet-5-6` für `umsetzung`, `review`, `recherche` und `frontend`, `claude-opus-5-6` für `plan`. Damit ist der offene Punkt aus dem vorigen Eintrag erledigt.
