@@ -3,10 +3,9 @@
 Pflegt nur die Rolle `plan`. Stand: 2026-12-30
 
 ## In Arbeit
-- nichts
+- `umsetzung`: [Plan 1: Handelsbuch und FIFO](plaene/2026-12-30_handelsbuch-steuerreport.md), von Frank am 2026-12-30 freigegeben, Branch `feature/handelsbuch`
 
 ## Wartet auf Frank
-- [Plan 1: Handelsbuch und FIFO](plaene/2026-12-30_handelsbuch-steuerreport.md): Entwurf, **Freigabe offen**. Keine Steuerfrage muss dafür geklärt sein.
 - [Plan 2: Steuerauswertung und PDF-Report](plaene/2026-12-30_steuerauswertung-pdf.md): Entwurf, **Freigabe offen**, startet nach Plan 1. Vorher bestätigt Frank vier Annahmen: USDT voll mitrechnen, deutsche Zeit, Startguthaben als Kauf, Rundung erst in der Ausgabe.
 - **Startguthaben der Simulation:** Frage noch nicht beantwortet, Empfehlung 10.000 USDT. Nötig erst vor dem ersten Simulationslauf.
 

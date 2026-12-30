@@ -1,9 +1,9 @@
 # Plan 1: Handelsbuch und FIFO
 
-- **Status:** entwurf <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
+- **Status:** freigegeben <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
 - **Rolle:** umsetzung
 - **Branch:** feature/handelsbuch
-- **Freigabe:** offen <!-- Datum und Wortlaut von Frank -->
+- **Freigabe:** 2026-12-30, Frank: „Ja, Plan 1 freigeben“ (über `control`, gilt nur für Plan 1) <!-- Datum und Wortlaut von Frank -->
 - **Grundlage:** [Idee 001](../ideen/001_handelsbuch-steuerreport.md), [Recherche Steuerregeln](../recherche/2026-12-30_steuerregeln-euro-kurs.md)
 - **Danach:** [Plan 2: Steuerauswertung und PDF-Report](2026-12-30_steuerauswertung-pdf.md)
 
@@ -75,4 +75,4 @@ Jeder simulierte Kauf und Verkauf steht dauerhaft und unverändert in einem Hand
 - **Schutz hat Grenzen:** Wer die Datei löscht oder den Schutz in der Datenbank entfernt, kommt daran vorbei. Dagegen hilft nur das Backup.
 - **Python 3.10** ist auf Franks PC über den Python-Launcher nicht zu finden. Ein Weg für den Test auf 3.10 fehlt noch.
 
-**Frage an Frank:** Gibst du Plan 1 frei? *Empfehlung: ja. Steuerfragen und die Höhe des Startguthabens müssen dafür nicht geklärt sein.*
+**Frage an Frank, beantwortet am 2026-12-30:** „Gibst du Plan 1 ‚Handelsbuch und FIFO‘ zur Umsetzung frei?“ Antwort: „Ja, Plan 1 freigeben“. Steuerfragen und die Höhe des Startguthabens bleiben offen, Plan 1 braucht sie nicht.
