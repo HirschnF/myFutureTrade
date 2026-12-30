@@ -6,8 +6,7 @@ Pflegt nur die Rolle `plan`. Stand: 2026-12-30
 - nichts
 
 ## Wartet auf Frank
-- Projektordner einmal interaktiv öffnen und als vertrauenswürdig bestätigen, sonst ignoriert Claude Code die Freigaben.
-- Test in Claude Desktop: Kommt die Rollenfrage von selbst, und läuft `control` per Spracheingabe?
+- nichts
 
 ## Als Nächstes
 Reihenfolge ist ein Vorschlag. Jede Idee braucht erst einen Plan und Franks Freigabe.
@@ -17,4 +16,5 @@ Reihenfolge ist ein Vorschlag. Jede Idee braucht erst einen Plan und Franks Frei
 4. [Betrieb auf lxdms](ideen/004_betrieb-lxdms.md)
 
 ## Erledigt
+- 2026-12-30: Ordner geöffnet, `control` in Claude Desktop und Spracheingabe von Frank erfolgreich getestet
 - 2026-12-30: Projektgerüst v0.1.0
