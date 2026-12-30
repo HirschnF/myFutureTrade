@@ -6,7 +6,8 @@ Pflegt nur die Rolle `plan`. Stand: 2026-12-30
 - nichts
 
 ## Wartet auf Frank
-- nichts
+- Projektordner einmal interaktiv öffnen und als vertrauenswürdig bestätigen, sonst ignoriert Claude Code die Freigaben.
+- Test in Claude Desktop: Kommt die Rollenfrage von selbst, und läuft `control` per Spracheingabe?
 
 ## Als Nächstes
 Reihenfolge ist ein Vorschlag. Jede Idee braucht erst einen Plan und Franks Freigabe.
