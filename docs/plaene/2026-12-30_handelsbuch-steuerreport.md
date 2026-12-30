@@ -48,7 +48,7 @@ Berichte nach `docs/recherche/`. `plan` trägt die Ergebnisse danach unter „Fe
 **C. PDF-Bibliothek:** läuft auf Python 3.10 und 3.14, unter Windows und Linux, freie Lizenz, Umlaute und Euro-Zeichen, Tabellen über mehrere Seiten. Auch prüfen, ob `tzdata` für Zeitzonen unter Windows nötig ist.
 
 ### Festgelegte Regeln
-Offen, wird aus Schritt 0 gefüllt. Ohne Eintrag wird nichts davon gebaut.
+Wird aus Schritt 0 gefüllt. Teil C (Pakete) liegt vor, A und B sind offen. Ohne Eintrag wird nichts davon gebaut.
 
 | Punkt | Regel | Quelle und Stand |
 |---|---|---|
@@ -58,7 +58,7 @@ Offen, wird aus Schritt 0 gefüllt. Ohne Eintrag wird nichts davon gebaut.
 | Gebühren | offen | – |
 | USDT-Tausch und Startguthaben | offen | – |
 | Euro-Kurs und Rundung | offen | – |
-| Pakete mit Version | offen | – |
+| Pakete mit Version | `reportlab==5.1.0`, `pillow==12.3.0`, `tzdata>=2026.2`. **Installation auf 3.10 und 3.14 noch ungetestet.** | [Recherche PDF-Bibliothek](../recherche/2026-12-30_pdf-bibliothek.md), 2026-12-30 |
 
 ### Umsetzung (`umsetzung`, nach der Freigabe)
 1. Paket `myfuturetrade/` mit dem Handelsbuch anlegen (`ledger.py`), mit Tests.
@@ -88,9 +88,13 @@ Offen, wird aus Schritt 0 gefüllt. Ohne Eintrag wird nichts davon gebaut.
 
 ## Risiken und offene Fragen
 - **USDT-Tausch:** Gilt er als Veräußerung, wird die Auswertung deutlich größer. Dann teilt `plan` sie vor der Freigabe in einen zweiten Plan auf.
+- **Pakete:** Die Auswahl beruht nur auf Doku und Paketangaben. `umsetzung` testet zuerst die Installation und ein PDF mit `ÄÖÜäöüß€` auf 3.10 und 3.14. Klappt das nicht, bricht sie ab und meldet es. Ausweichlösung laut Recherche ist fpdf2 2.8.9.
+- **Pillow 12.3.0** hat bekannte Sicherheitslücken, vor allem beim Verarbeiten fremder Dateien. Der Report verarbeitet keine fremden Bilder oder PDFs. Neuere Versionen brauchen Python 3.11, siehe [Idee 005](../ideen/005_python-update-lxdms.md).
+- **Schrift:** Die Recherche empfiehlt, DejaVu Sans samt Lizenztext ins Projekt zu legen und einzubetten. Ob das Euro-Zeichen stimmt, zeigt erst das Test-PDF.
+- **Server:** Linux-Version, Prozessortyp und Zeitzonendaten auf lxdms sind unbekannt. `frontend` prüft sie vor dem Deploy.
 - **Rechtsstand:** Regeln können sich ändern. Der Report nennt deshalb den Stand der Regeln.
 - **Vollständigkeit:** Der Report kennt nur die Simulation. Echte Trades von Frank fehlen, etwa für die Freigrenze.
 
 **Fragen an Frank:**
-1. Darf die Recherche (Schritt 0) jetzt starten? *Empfehlung: ja, und den Plan erst danach freigeben, wenn die Steuerregeln eingetragen sind.*
+1. Gibst du den Plan frei? *Empfehlung: erst, wenn die Steuerregeln aus Schritt 0 eingetragen sind.*
 2. Mit wie viel USDT startet die Simulation? *Empfehlung: 10.000 USDT, einstellbar vor der ersten Buchung.*
