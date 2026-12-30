@@ -1,9 +1,10 @@
 # Plan 1: Handelsbuch und FIFO
 
-- **Status:** freigegeben <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
+- **Status:** erledigt <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
 - **Rolle:** umsetzung
 - **Branch:** feature/handelsbuch
 - **Freigabe:** 2026-12-30, Frank: „Ja, Plan 1 freigeben“ (über `control`, gilt nur für Plan 1) <!-- Datum und Wortlaut von Frank -->
+- **Ergebnis:** gemerged am 2026-12-30 als v0.2.0 (`10acb96`), [Review](../reviews/2026-12-30_handelsbuch.md) bestanden. **Offen:** Testlauf auf Python 3.10
 - **Grundlage:** [Idee 001](../ideen/001_handelsbuch-steuerreport.md), [Recherche Steuerregeln](../recherche/2026-12-30_steuerregeln-euro-kurs.md)
 - **Danach:** [Plan 2: Steuerauswertung und PDF-Report](2026-12-30_steuerauswertung-pdf.md)
 
@@ -52,14 +53,15 @@ Jeder simulierte Kauf und Verkauf steht dauerhaft und unverändert in einem Hand
 3. Durchgerechnetes Beispiel als Test: Startguthaben, zwei Käufe, ein Teilverkauf und ein weiterer Kauf, der USDT aus zwei Zugängen verbraucht.
 
 ## Abnahme
-- [ ] `python -m pytest tests` ist auf Python 3.14 grün. Der Lauf auf 3.10 ist belegt, sonst steht er offen im Abschlussbericht.
-- [ ] Eine gespeicherte Buchung kommt mit exakt gleichen Werten zurück, auch bei vielen Nachkommastellen.
-- [ ] `UPDATE`, `DELETE` und `INSERT OR REPLACE` auf vorhandene Buchungen scheitern auch per direktem SQL.
-- [ ] Für jede Ablehnung gibt es einen Test, und danach ist das Buch unverändert.
-- [ ] Zwei gleichzeitige Käufe können das Guthaben nicht überziehen.
-- [ ] FIFO: Tests für Teilverkauf, Verkauf über mehrere Käufe, mehrere Coins, gleiche Zeitpunkte und alle Zeilen der Tabelle oben.
-- [ ] Die zugeordneten Mengen ergeben genau die Abgangsmenge. Zugänge minus Abgänge ergeben genau den Bestand, auch bei USDT.
-- [ ] Kein `float` bei Geldbeträgen, kein Netzaufruf in Code oder Tests.
+- [x] `python -m pytest tests` ist auf Python 3.14 grün. Der Lauf auf 3.10 ist belegt, sonst steht er offen im Abschlussbericht. Ergebnis: 3.14 grün, 150 Tests.
+- [ ] **Noch offen:** Testlauf auf Python 3.10. Er muss vor dem ersten Deploy laufen.
+- [x] Eine gespeicherte Buchung kommt mit exakt gleichen Werten zurück, auch bei vielen Nachkommastellen.
+- [x] `UPDATE`, `DELETE` und `INSERT OR REPLACE` auf vorhandene Buchungen scheitern auch per direktem SQL.
+- [x] Für jede Ablehnung gibt es einen Test, und danach ist das Buch unverändert.
+- [x] Zwei gleichzeitige Käufe können das Guthaben nicht überziehen.
+- [x] FIFO: Tests für Teilverkauf, Verkauf über mehrere Käufe, mehrere Coins, gleiche Zeitpunkte und alle Zeilen der Tabelle oben.
+- [x] Die zugeordneten Mengen ergeben genau die Abgangsmenge. Zugänge minus Abgänge ergeben genau den Bestand, auch bei USDT.
+- [x] Kein `float` bei Geldbeträgen, kein Netzaufruf in Code oder Tests.
 
 ## Abhängigkeiten
 | Thema | Zusammenhang |
@@ -73,6 +75,8 @@ Jeder simulierte Kauf und Verkauf steht dauerhaft und unverändert in einem Hand
 - **FIFO je Konto und Coin** ist nach BMF Rn. 61 und 62 zulässig. Gelesen wurde das Schreiben nur als Kopie bei Deubner, die amtliche Seite war nicht erreichbar.
 - **USDT-Zugänge** werden immer mitgeführt, das legt steuerlich nichts fest. Ob sie in die Auswertung zählen, entscheidet Plan 2.
 - **Schutz hat Grenzen:** Wer die Datei löscht oder den Schutz in der Datenbank entfernt, kommt daran vorbei. Dagegen hilft nur das Backup.
+- **Nur `Ledger` schreibt in die Datei.** Die fachlichen Prüfungen liegen im Python-Code. Eine falsche Buchung per direktem SQL überzieht das Konto oder macht das Buch unlesbar, dann hilft nur das Backup.
+- **Nacharbeit** aus dem Review: [Idee 006](../ideen/006_nacharbeit-handelsbuch.md).
 - **Python 3.10** ist auf Franks PC über den Python-Launcher nicht zu finden. Ein Weg für den Test auf 3.10 fehlt noch.
 
 **Frage an Frank, beantwortet am 2026-12-30:** „Gibst du Plan 1 ‚Handelsbuch und FIFO‘ zur Umsetzung frei?“ Antwort: „Ja, Plan 1 freigeben“. Steuerfragen und die Höhe des Startguthabens bleiben offen, Plan 1 braucht sie nicht.

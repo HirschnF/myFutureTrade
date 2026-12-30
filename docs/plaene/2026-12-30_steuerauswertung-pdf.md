@@ -5,7 +5,7 @@
 - **Branch:** feature/steuerreport
 - **Freigabe:** offen <!-- Datum und Wortlaut von Frank -->
 - **Grundlage:** [Idee 001](../ideen/001_handelsbuch-steuerreport.md), [Recherche Steuerregeln](../recherche/2026-12-30_steuerregeln-euro-kurs.md), [Recherche PDF-Bibliothek](../recherche/2026-12-30_pdf-bibliothek.md)
-- **Startbedingung:** [Plan 1](2026-12-30_handelsbuch-steuerreport.md) ist gemerged, Frank hat die Annahmen unten bestätigt oder geändert und diesen Plan freigegeben.
+- **Startbedingung:** [Plan 1](2026-12-30_handelsbuch-steuerreport.md) ist gemerged (erledigt am 2026-12-30), Frank hat die Annahmen unten bestätigt oder geändert und diesen Plan freigegeben.
 
 ## Ziel
 Aus dem Handelsbuch entsteht je Steuerjahr ein PDF mit Gewinnen und Verlusten in Euro, getrennt nach Verkäufen innerhalb und nach der Jahresfrist. Der Report zeigt offen, welche Regeln belegt und welche angenommen sind. Er ist keine Steuerberatung.
@@ -43,6 +43,8 @@ Frank hat **noch keine** davon bestätigt.
 | Bewertung streng nach dem Euro-Kurs des Coins | überall USDT-Betrag × Euro-Kurs zu USDT |
 
 ### Rechenweg in Euro
+Der Euro-Kurs ist immer **Euro je 1 USDT**, so speichert ihn das Handelsbuch (`eur_rate`). Auswertung und Kursabruf nutzen dieselbe Richtung.
+
 | Vorgang | Kosten oder Erlös |
 |---|---|
 | Kauf, Gebühr in USDT | Kosten des Coins = Erlös der USDT = (Kaufbetrag + Gebühr) × Euro-Kurs |
@@ -98,6 +100,7 @@ Frank hat **noch keine** davon bestätigt.
 | [Idee 005](../ideen/005_python-update-lxdms.md) | Neuere reportlab- und Pillow-Versionen brauchen Python 3.11. |
 
 ## Risiken und offene Fragen
+- **Überlanger Euro-Kurs:** Die Grenze von 1000 Stellen im Handelsbuch gilt nicht für den Euro-Kurs. Ein solcher Kurs würde gespeichert, die exakte Rechnung bräche danach ab. Vorher beheben, siehe [Idee 006](../ideen/006_nacharbeit-handelsbuch.md).
 - **Reform der Jahresfrist:** Ein Referentenentwurf vom 30.09.2026 will die Frist für Käufe **nach dem 31.12.2026** abschaffen. Er ist nicht beschlossen, der Inhalt wurde nur über Fachartikel gelesen. Startet die Simulation 2027, wären alle ihre Käufe betroffen. Rechtsstand Ende Januar 2027 und vor dem ersten Report für 2027 neu prüfen.
 - **Gewerblicher Handel:** Häufiges Handeln kann als Gewerbe gelten (BMF Rn. 52). Dann gelten Jahresfrist und Freigrenze nicht, und der Report passt nicht.
 - **BMF-Schreiben nur als Kopie gelesen:** Vor dem Merge mit der amtlichen Fassung vergleichen, sobald sie erreichbar ist.
