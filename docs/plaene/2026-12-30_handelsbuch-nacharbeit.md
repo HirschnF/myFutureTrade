@@ -1,9 +1,9 @@
 # Plan: Nacharbeit am Handelsbuch
 
-- **Status:** entwurf <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
+- **Status:** freigegeben <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
 - **Rolle:** umsetzung
 - **Branch:** fix/handelsbuch-nacharbeit
-- **Freigabe:** offen <!-- Datum und Wortlaut von Frank -->
+- **Freigabe:** 2026-12-30, Frank: „Ja, Plan freigeben“ (über `control`, gilt nur für diesen Plan) <!-- Datum und Wortlaut von Frank -->
 - **Grundlage:** [Idee 006](../ideen/006_nacharbeit-handelsbuch.md), [Review](../reviews/2026-12-30_handelsbuch.md), Befunde 1 bis 3
 
 ## Ziel
@@ -36,4 +36,4 @@ Fehler beim exakten Rechnen fallen in den Tests sofort auf. Ein unbrauchbar lang
 ## Risiken und offene Fragen
 - 50 Stellen sind eine eigene Festlegung. Echte Kurse sind viel kürzer.
 
-**Frage an Frank:** Gibst du die Nacharbeit frei? *Empfehlung: ja, vor Plan 2 und vor der ersten echten Buchung.*
+**Frage an Frank, beantwortet am 2026-12-30:** „Gibst du den Plan ‚Nacharbeit am Handelsbuch‘ zur Umsetzung frei?“ Antwort: „Ja, Plan freigeben“.
