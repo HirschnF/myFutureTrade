@@ -19,3 +19,7 @@ Nur ergänzen, nie löschen.
 ## 2026-12-30 – Zusammenarbeit der Rollen (Frank)
 - **`control` arbeitet mit Subagents**, nicht mit Nachrichten an andere offene Sitzungen. Grund: Es muss nur eine Sitzung offen sein, und Rückfragen kommen an einer Stelle an.
 - Einzelne Rollen-Sitzungen sind für direkte Arbeit mit einer Rolle da. `plan` läuft nicht gleichzeitig in einer eigenen Sitzung und unter `control`.
+
+## 2026-12-30 – Modelle der Rollen (Frank)
+- **`umsetzung`, `review`, `recherche` und `frontend` laufen mit Sonnet 5.6, `plan` mit Opus 5.6.** Grund: günstiger. Wortlaut: „nutze für die Subagents günstigere Modelle, Sonnet 5.6. Nur für den Plan Agenten Opus 5.6“.
+- Die Modelle sollen dauerhaft in die Rollendateien („Ja, eintragen“). **Noch nicht eingetragen:** `plan` darf `.claude/` nicht ändern.
