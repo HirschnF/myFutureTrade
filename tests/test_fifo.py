@@ -117,6 +117,20 @@ def test_many_decimal_places_stay_exact(book):
     assert parts(book, "BTC") == [(4, 2, D("1")), (4, 3, D(tiny))]
 
 
+def test_split_is_exact_beyond_default_precision(book):
+    """The default context (28 digits) would round the parts, the sums would still fit."""
+    quantity = "1.0000000000000000000000000000000000001"
+    add(book, "buy", "BTC", quantity, "100")
+    add(book, "buy", "BTC", quantity, "100")
+    add(book, "sell", "BTC", "0.3", "100")
+    add(book, "sell", "BTC", "1.7", "100")
+    assert parts(book, "BTC") == [
+        (4, 2, D("0.3")),
+        (5, 2, D("0.7000000000000000000000000000000000001")),
+        (5, 3, D("0.9999999999999999999999999999999999999")),
+    ]
+
+
 def test_outflow_without_inflow_is_an_error(book):
     add(book, "buy", "BTC", "1", "100")
     with pytest.raises(ValueError, match="Abgang ohne Zugang"):

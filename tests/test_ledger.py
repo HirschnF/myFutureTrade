@@ -67,6 +67,16 @@ def test_calculation_is_exact_beyond_default_precision(empty):
     assert empty.balances()["USDT"] == D("998.9999999999999999999799999999999999999999")
 
 
+def test_balance_that_cannot_be_exact_is_rejected(empty):
+    """1E+990 - 1E-20 needs more than 1000 digits, so no balance could be read."""
+    empty.start(time=T0, quantity=D("1E+990"), **RATE)
+    before = empty.bookings()
+    with pytest.raises(LedgerError, match="exakte Rechnung"):
+        empty.buy(**trade(quantity=D("1E-20"), price=D("1"), fee=D("0")))
+    assert empty.bookings() == before
+    assert empty.balances() == {"USDT": D("1E+990")}
+
+
 def test_times_are_stored_in_utc(empty):
     local = T0.astimezone(timezone(timedelta(hours=2)))
     empty.start(time=local, quantity=D("1"), **{**RATE, "eur_time": local})
