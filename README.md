@@ -1,4 +1,4 @@
-# myFutureTrade · v0.2.0
+# myFutureTrade · v0.2.1
 
 Simulierter Spot-Handel mit Kryptowährungen an MEXC, geplant und gebaut von mehreren Claude-Agents.
 **Stand:** Handelsbuch und FIFO-Zuordnung sind fertig. Strategie, Steuerreport und Oberfläche gibt es noch nicht.
@@ -24,5 +24,6 @@ Die Regeln stehen in [CLAUDE.md](CLAUDE.md), der aktuelle Stand in [docs/STATUS.
 ## Versionsverlauf
 | Version | Änderung |
 |---|---|
+| v0.2.1 | Handelsbuch lehnt zu lange Euro-Kurse ab, Tests gegen stilles Runden |
 | v0.2.0 | Handelsbuch mit unveränderlichen Buchungen, FIFO-Zuordnung für Coins und USDT |
 | v0.1.0 | Projektgerüst: Rollen, Regeln, Übergaben, Sperren |

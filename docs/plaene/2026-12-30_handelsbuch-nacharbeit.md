@@ -1,9 +1,10 @@
 # Plan: Nacharbeit am Handelsbuch
 
-- **Status:** freigegeben <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
+- **Status:** erledigt <!-- entwurf | freigegeben | in_arbeit | im_review | erledigt | verworfen -->
 - **Rolle:** umsetzung
 - **Branch:** fix/handelsbuch-nacharbeit
 - **Freigabe:** 2026-12-30, Frank: „Ja, Plan freigeben“ (über `control`, gilt nur für diesen Plan) <!-- Datum und Wortlaut von Frank -->
+- **Ergebnis:** gemerged am 2026-12-30 als v0.2.1 (`9184255`), [Review](../reviews/2026-12-30_handelsbuch-nacharbeit.md) bestanden. **Offen:** Testlauf auf Python 3.10
 - **Grundlage:** [Idee 006](../ideen/006_nacharbeit-handelsbuch.md), [Review](../reviews/2026-12-30_handelsbuch.md), Befunde 1 bis 3
 
 ## Ziel
@@ -26,14 +27,16 @@ Fehler beim exakten Rechnen fallen in den Tests sofort auf. Ein unbrauchbar lang
 3. Gegenprobe: jeden Fehler unten kurz einbauen, den passenden Test scheitern sehen, Änderung zurücknehmen. Ergebnis im Abschlussbericht nennen.
 
 ## Abnahme
-- [ ] `python -m pytest tests` ist auf Python 3.14 grün. Der Lauf auf 3.10 bleibt offen, wie in Plan 1 vermerkt.
-- [ ] Ohne `exact()` in `allocate()` (`fifo.py`) scheitert Test 1.
-- [ ] Ohne die Zeile `balances([*earlier, booking])` in `_check_amounts()` (`ledger.py`) scheitert Test 2.
-- [ ] Ohne die neue Kursprüfung scheitern ihre Tests, jede der beiden Regeln einzeln.
-- [ ] Ein Kurs mit 50 Stellen wird angenommen, mit 51 und mit 5000 abgelehnt. Das Buch bleibt bei jeder Ablehnung unverändert.
-- [ ] Das Review wiederholt die Gegenproben selbst.
+- [x] `python -m pytest tests` ist auf Python 3.14 grün. Ergebnis: 188 Tests grün.
+- [ ] **Noch offen:** Testlauf auf Python 3.10. Er muss vor dem ersten Deploy laufen.
+- [x] Ohne `exact()` in `allocate()` (`fifo.py`) scheitert Test 1.
+- [x] Ohne die Zeile `balances([*earlier, booking])` in `_check_amounts()` (`ledger.py`) scheitert Test 2.
+- [x] Ohne die neue Kursprüfung scheitern ihre Tests, jede der beiden Regeln einzeln.
+- [x] Ein Kurs mit 50 Stellen wird angenommen, mit 51 und mit 5000 abgelehnt. Das Buch bleibt bei jeder Ablehnung unverändert.
+- [x] Das Review wiederholt die Gegenproben selbst.
 
 ## Risiken und offene Fragen
-- 50 Stellen sind eine eigene Festlegung. Echte Kurse sind viel kürzer.
+- 50 Stellen sind eine eigene Festlegung. Echte Kurse sind viel kürzer. Die 0 vor dem Komma zählt mit.
+- Das Review fand drei neue Punkte der Schwere niedrig. Sie stehen in [Plan 2](2026-12-30_steuerauswertung-pdf.md).
 
 **Frage an Frank, beantwortet am 2026-12-30:** „Gibst du den Plan ‚Nacharbeit am Handelsbuch‘ zur Umsetzung frei?“ Antwort: „Ja, Plan freigeben“.

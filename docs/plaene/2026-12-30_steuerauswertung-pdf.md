@@ -40,6 +40,7 @@ Frank hat **noch keine** davon bestätigt.
 | Einordnung von USDT: Denkbar wäre auch eine Kapitalforderung nach § 20 EStG, dann ohne Jahresfrist | wie Annahme 1, Hinweis im Report, USDT wird getrennt ausgewiesen |
 | Gebühr beim Tausch gehört zu Veräußerung und Anschaffung zugleich | Kauf: ganz zum gekauften Coin. Verkauf: ganz zum verkauften Coin. Nie doppelt |
 | Verteilung der Verkaufsgebühr auf mehrere Käufe | nach Menge |
+| Rundung beim Teilen: Eine Teilung wie 1/3 geht nie genau auf | **Vor der Freigabe festzulegen.** Vorschlag: Anteile auf 50 Stellen rechnen, der letzte Teil bekommt den Rest. So stimmt die Summe genau |
 | Bewertung streng nach dem Euro-Kurs des Coins | überall USDT-Betrag × Euro-Kurs zu USDT |
 
 ### Rechenweg in Euro
@@ -75,9 +76,10 @@ Der Euro-Kurs ist immer **Euro je 1 USDT**, so speichert ihn das Handelsbuch (`e
 
 ## Schritte
 1. Pakete installieren und ein Test-PDF mit `ÄÖÜäöüß€` auf 3.10 und 3.14 erzeugen. Klappt das nicht, abbrechen und melden. Ausweichlösung laut Recherche ist fpdf2 2.8.9.
-2. Steuerauswertung mit Tests bauen.
-3. PDF-Report und Aufruf mit Tests bauen.
-4. Beispiel-Report erzeugen und Frank über `control` zeigen.
+2. Lücke in `tests/test_ledger.py` schließen (Review der Nacharbeit, Befund 3): Beim Kauf bemerkt kein Test, wenn die Coin-Menge statt des USDT-Betrags geprüft wird. Kauffall mit einem Preis ungleich 1 ergänzen, bei dem nur der USDT-Betrag zu lang ist.
+3. Steuerauswertung mit Tests bauen.
+4. PDF-Report und Aufruf mit Tests bauen.
+5. Beispiel-Report erzeugen und Frank über `control` zeigen.
 
 ## Abnahme
 - [ ] `python -m pytest tests` ist auf Python 3.10 und 3.14 grün, das Test-PDF ist auf beiden belegt.
@@ -87,6 +89,8 @@ Der Euro-Kurs ist immer **Euro je 1 USDT**, so speichert ihn das Handelsbuch (`e
 - [ ] **Änderbare Frist:** Eine Testregel für Käufe ab 01.01.2027 ändert nur diese Käufe, ältere bleiben gleich.
 - [ ] **Beträge:** Ein von Hand gerechnetes Beispiel mit Coin- und USDT-Gewinn stimmt auf den Cent. Für jede Zeile im Rechenweg gibt es einen Test.
 - [ ] **Keine doppelte Zählung:** Aufgeteilte Kosten und Gebühren ergeben genau den Ausgangsbetrag.
+- [ ] **Lange Zahlen:** Die zwei Beispiele aus dem Review (Befunde 1 und 2) brechen nicht mehr unkontrolliert ab: Sie werden ausgewertet oder schon beim Buchen abgelehnt.
+- [ ] **Testlücke:** Wird im Handelsbuch beim Kauf die falsche Seite geprüft, scheitert ein Test.
 - [ ] **PDF:** Ein mehrseitiger Report trägt beide Vermerke auf jeder Seite, Zeichen stimmen, Summen gleichen der Auswertung. Ein Jahr ohne Verkäufe ergibt einen gültigen Report.
 - [ ] Kein `float` bei Geldbeträgen, kein Netzaufruf in Code oder Tests.
 - [ ] Frank hat den Beispiel-Report gesehen.
@@ -100,7 +104,7 @@ Der Euro-Kurs ist immer **Euro je 1 USDT**, so speichert ihn das Handelsbuch (`e
 | [Idee 005](../ideen/005_python-update-lxdms.md) | Neuere reportlab- und Pillow-Versionen brauchen Python 3.11. |
 
 ## Risiken und offene Fragen
-- **Überlanger Euro-Kurs:** Die Grenze von 1000 Stellen im Handelsbuch gilt nicht für den Euro-Kurs. Ein solcher Kurs würde gespeichert, die exakte Rechnung bräche danach ab. Vorher beheben, siehe [Idee 006](../ideen/006_nacharbeit-handelsbuch.md).
+- **Sehr lange Zahlen:** Bruttobetrag × Kurs, Gebühr × Kurs und FIFO-Teile × Kurs ihres Zugangs können mehr als 1000 Stellen brauchen, obwohl das Handelsbuch die Buchung annimmt. `exact()` bricht dann ab. Das passiert nur bei künstlich langen Zahlen (rund 950 Stellen), siehe [Review](../reviews/2026-12-30_handelsbuch-nacharbeit.md), Befunde 1 und 2. Abhilfe laut Review: Stellen von Menge, Preis und Gebühr beim Buchen begrenzen (z. B. 50) **oder** in `tax.py` mit mehr als 1000 Stellen rechnen. *Empfehlung: das zweite, dann bleibt das Handelsbuch unverändert.*
 - **Reform der Jahresfrist:** Ein Referentenentwurf vom 30.09.2026 will die Frist für Käufe **nach dem 31.12.2026** abschaffen. Er ist nicht beschlossen, der Inhalt wurde nur über Fachartikel gelesen. Startet die Simulation 2027, wären alle ihre Käufe betroffen. Rechtsstand Ende Januar 2027 und vor dem ersten Report für 2027 neu prüfen.
 - **Gewerblicher Handel:** Häufiges Handeln kann als Gewerbe gelten (BMF Rn. 52). Dann gelten Jahresfrist und Freigrenze nicht, und der Report passt nicht.
 - **BMF-Schreiben nur als Kopie gelesen:** Vor dem Merge mit der amtlichen Fassung vergleichen, sobald sie erreichbar ist.
@@ -112,6 +116,6 @@ Der Euro-Kurs ist immer **Euro je 1 USDT**, so speichert ihn das Handelsbuch (`e
 1. USDT voll mitrechnen? *Empfehlung: ja, im Report getrennt ausgewiesen.*
 2. Deutsche Zeit für Frist und Steuerjahr? *Empfehlung: ja.*
 3. Startguthaben wie ein Kauf zum Euro-Kurs am Starttag behandeln? *Empfehlung: ja.*
-4. Erst in der Ausgabe runden? *Empfehlung: ja.*
+4. Erst in der Ausgabe runden? *Empfehlung: ja.* Beim Aufteilen von Kosten bekommt der letzte Teil den winzigen Rest, damit die Summe stimmt.
 
 Vor dem ersten Simulationslauf, nicht für die Freigabe: Startet die Simulation mit 10.000 USDT? *Empfehlung: ja.*
